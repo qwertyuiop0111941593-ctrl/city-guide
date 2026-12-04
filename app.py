@@ -1,14 +1,12 @@
 import urllib.parse
 import streamlit as st
 
-# 1. إعدادات الصفحة
 st.set_page_config(
     page_title="دَلّني | Dallni - دليلك الشامل في بنها",
     page_icon="🧭",
     layout="wide",
 )
 
-# 2. نظام التصميم والخطوط (مستوحى من واجهة Dallni)
 st.markdown(
     """
     <style>
@@ -31,7 +29,6 @@ st.markdown(
         padding-bottom: 3rem;
     }
 
-    /* Hero Banner */
     .dallni-hero {
         background: radial-gradient(circle at top left, #134E4A 0%, #0F172A 68%);
         color: #FFFFFF;
@@ -72,7 +69,6 @@ st.markdown(
         max-width: 720px;
     }
 
-    /* Place Card */
     .dallni-card {
         background: #FFFFFF;
         border: 1px solid #E2E8F0;
@@ -195,7 +191,6 @@ st.markdown(
         border: 1px solid #CBD5E1;
     }
 
-    /* Transit & Emergency */
     .info-box {
         background: #FFFFFF;
         border: 1px solid #E2E8F0;
@@ -248,7 +243,6 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
-# 3. البيانات المبدئية في Session State
 if "places" not in st.session_state:
     st.session_state.places = [
         {
@@ -468,7 +462,6 @@ def show_place_details(place):
         st.link_button("🗺️ الخريطة", map_link, use_container_width=True)
 
 
-# 4. Hero Section
 st.markdown(
     """
     <div class="dallni-hero">
@@ -480,13 +473,11 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
-# 5. التبويبات الرئيسية
 tab_dir, tab_info, tab_add = st.tabs(
     ["🧭 الدليل الشامل", "🚐 المواصلات والطوارئ", "➕ أضف مكانك"]
 )
 
 with tab_dir:
-    # شريط البحث والفلترة
     c_search, c_area, c_cat = st.columns([2.2, 1.3, 1.3])
     with c_search:
         search_query = st.text_input(
@@ -505,7 +496,6 @@ with tab_dir:
             "مواقف ومواصلات",
             "خدمات ومرافق",
         ]
-        # دمج أي تصنيفات إضافية أضيفت حديثًا
         for p in st.session_state.places:
             if p.get("category") and p["category"] not in categories_list:
                 categories_list.append(p["category"])
@@ -540,7 +530,6 @@ with tab_dir:
     if not filtered_places:
         st.info("😕 لم نجد نتائج مطابقة لبحثك. جرب تغيير التصنيف أو المنطقة أو أضف المكان من تبويب (أضف مكانك).")
     else:
-        # عرض الكروت في عمودين على الشاشات الواسعة وعمود واحد على الموبايل
         cols = st.columns(2)
         for idx, place in enumerate(filtered_places):
             with cols[idx % 2]:
@@ -613,4 +602,14 @@ with tab_info:
             {
                 "from": "المحطة",
                 "to": "الفلل والجامعة",
-            
+                "stops": "شارع فريد ندا ← مجمع الكليات ← مستشفى الجامعة",
+                "fare": "سرفيس داخلي",
+            },
+            {
+                "from": "الموقف الرئيسي",
+                "to": "وسط البلد",
+                "stops": "شارع المحطة ← ميدان الساعة ← البنك الأهلي",
+                "fare": "5 جنيه",
+            },
+            {
+                "fro
