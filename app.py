@@ -1,378 +1,616 @@
+import urllib.parse
 import streamlit as st
-import time
 
-# 1. إعدادات الصفحة (Mobile-First & RTL)
-st.set_page_config(page_title="دليل الخدمات والمواصلات", page_icon="📍", layout="centered")
+# 1. إعدادات الصفحة
+st.set_page_config(
+    page_title="دَلّني | Dallni - دليلك الشامل في بنها",
+    page_icon="🧭",
+    layout="wide",
+)
 
-# 10. نظام التصميم (Design System + RTL + خطوط عربية)
-st.markdown("""
+# 2. نظام التصميم والخطوط (مستوحى من واجهة Dallni)
+st.markdown(
+    """
     <style>
-    @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap');
-    
+    @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700&display=swap');
+
     html, body, [class*="css"] {
-        font-family: 'Cairo', sans-serif !important;
+        font-family: 'Cairo', 'Tajawal', sans-serif !important;
         direction: rtl;
         text-align: right;
     }
-    .stButton > button {
-        width: 100%;
-        min-height: 48px;
-        border-radius: 10px;
-        font-weight: 600;
+
+    .stApp {
+        background-color: #F8FAFC;
+        color: #0F172A;
     }
-    .place-card {
-        background-color: #ffffff;
-        border: 1px solid #e0e0e0;
-        border-radius: 12px;
-        padding: 16px;
+
+    .block-container {
+        max-width: 1180px;
+        padding-top: 1.5rem;
+        padding-bottom: 3rem;
+    }
+
+    /* Hero Banner */
+    .dallni-hero {
+        background: radial-gradient(circle at top left, #134E4A 0%, #0F172A 68%);
+        color: #FFFFFF;
+        padding: 34px 26px;
+        border-radius: 22px;
+        margin-bottom: 20px;
+        box-shadow: 0 16px 32px -12px rgba(15, 23, 42, 0.25);
+    }
+
+    .dallni-badge {
+        display: inline-block;
+        background: rgba(255, 255, 255, 0.12);
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        color: #99F6E4;
+        padding: 5px 14px;
+        border-radius: 999px;
+        font-size: 0.82rem;
+        font-weight: 700;
         margin-bottom: 12px;
-        box-shadow: 0 2px 5px rgba(0,0,0,0.05);
     }
-    .badge-open {
-        background-color: #e6f4ea;
-        color: #1e8e3e;
-        padding: 3px 10px;
-        border-radius: 20px;
-        font-size: 0.85em;
-        font-weight: bold;
+
+    .dallni-hero h1 {
+        color: #FFFFFF !important;
+        font-size: 2rem;
+        font-weight: 900;
+        margin: 0 0 8px 0;
+        line-height: 1.25;
     }
-    .badge-closed {
-        background-color: #fce8e6;
-        color: #d93025;
-        padding: 3px 10px;
-        border-radius: 20px;
-        font-size: 0.85em;
-        font-weight: bold;
+
+    .dallni-hero h1 span {
+        color: #F59E0B;
     }
-    .emergency-btn {
-        display: block;
-        background-color: #d93025;
-        color: white !important;
-        text-align: center;
-        padding: 12px;
-        border-radius: 10px;
-        text-decoration: none;
-        font-weight: bold;
+
+    .dallni-hero p {
+        color: #CBD5E1;
+        font-size: 1rem;
+        margin: 0;
+        max-width: 720px;
+    }
+
+    /* Place Card */
+    .dallni-card {
+        background: #FFFFFF;
+        border: 1px solid #E2E8F0;
+        border-radius: 18px;
+        padding: 18px;
+        margin-bottom: 10px;
+        box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+    }
+
+    .card-header-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 10px;
         margin-bottom: 8px;
     }
-    .action-link {
-        display: inline-block;
-        padding: 8px 14px;
-        border-radius: 8px;
-        text-decoration: none;
-        font-weight: 600;
-        font-size: 0.9em;
-        margin-left: 6px;
-    }
-    .call-btn { background-color: #0f4c81; color: white !important; }
-    .wa-btn { background-color: #25D366; color: white !important; }
-    </style>
-""", unsafe_allow_html=True)
 
-# بيانات مبدئية في الذاكرة (Session State)
+    .cat-pill {
+        display: inline-block;
+        background: #CCFBF1;
+        color: #0F766E;
+        font-size: 0.75rem;
+        font-weight: 800;
+        padding: 3px 10px;
+        border-radius: 8px;
+        margin-bottom: 6px;
+    }
+
+    .cat-pill.gold {
+        background: #FEF3C7;
+        color: #B45309;
+    }
+
+    .cat-pill.danger {
+        background: #FEE2E2;
+        color: #B91C1C;
+    }
+
+    .place-name {
+        margin: 0 0 4px 0;
+        font-size: 1.1rem;
+        font-weight: 800;
+        color: #0F172A;
+    }
+
+    .place-sub {
+        font-size: 0.84rem;
+        color: #64748B;
+        font-weight: 600;
+    }
+
+    .status-open {
+        background: #DCFCE7;
+        color: #15803D;
+        font-size: 0.75rem;
+        font-weight: 800;
+        padding: 4px 10px;
+        border-radius: 999px;
+        white-space: nowrap;
+    }
+
+    .status-closed {
+        background: #FEE2E2;
+        color: #B91C1C;
+        font-size: 0.75rem;
+        font-weight: 800;
+        padding: 4px 10px;
+        border-radius: 999px;
+        white-space: nowrap;
+    }
+
+    .place-desc {
+        font-size: 0.9rem;
+        color: #475569;
+        margin: 10px 0 12px 0;
+        line-height: 1.55;
+    }
+
+    .phone-strip {
+        background: #F8FAFC;
+        border: 1px dashed #CBD5E1;
+        border-radius: 11px;
+        padding: 8px 12px;
+        font-size: 0.88rem;
+        font-weight: 700;
+        color: #0F172A;
+        margin-bottom: 10px;
+    }
+
+    .action-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .d-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 8px 14px;
+        border-radius: 10px;
+        text-decoration: none !important;
+        font-size: 0.85rem;
+        font-weight: 700;
+    }
+
+    .d-btn-call {
+        background: #0F172A;
+        color: #FFFFFF !important;
+    }
+
+    .d-btn-wa {
+        background: #16A34A;
+        color: #FFFFFF !important;
+    }
+
+    .d-btn-map {
+        background: #F1F5F9;
+        color: #0F172A !important;
+        border: 1px solid #CBD5E1;
+    }
+
+    /* Transit & Emergency */
+    .info-box {
+        background: #FFFFFF;
+        border: 1px solid #E2E8F0;
+        border-radius: 18px;
+        padding: 18px;
+        margin-bottom: 14px;
+        box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04);
+    }
+
+    .fare-badge {
+        display: inline-block;
+        background: #FEF3C7;
+        color: #92400E;
+        font-size: 0.8rem;
+        font-weight: 800;
+        padding: 4px 10px;
+        border-radius: 8px;
+        margin-top: 6px;
+    }
+
+    .emg-card {
+        background: #FFF1F2;
+        border: 1px solid #FECDD3;
+        border-radius: 14px;
+        padding: 14px;
+        margin-bottom: 10px;
+    }
+
+    .emg-card span {
+        display: block;
+        font-size: 0.85rem;
+        font-weight: 700;
+        color: #9F1239;
+    }
+
+    .emg-card strong {
+        display: block;
+        font-size: 1.35rem;
+        font-weight: 900;
+        color: #BE123C;
+    }
+
+    .stButton > button {
+        border-radius: 11px;
+        font-weight: 700;
+        min-height: 44px;
+    }
+    </style>
+    """,
+    unsafe_allow_html=True,
+)
+
+# 3. البيانات المبدئية في Session State
 if "places" not in st.session_state:
     st.session_state.places = [
         {
             "id": 1,
-            "name": "مستشفى بنها الجامعي",
-            "category": "مستشفيات وعيادات",
-            "area": "حي الفلل",
+            "name": "كلية الحاسبات والذكاء الاصطناعي - جامعة بنها",
+            "category": "كليات جامعة بنها",
+            "area": "فريد ندا",
             "is_open": True,
-            "phone": "",
-            "address": "حي الفلل، بنها، القليوبية",
-            "hours": "24 ساعة",
-            "map_url": "https://maps.google.com/?q=Benha+University+Hospital"
+            "phone": "0133229361",
+            "whatsapp": "",
+            "address": "مجمع الكليات بشارع فريد ندا بجوار كلية التجارة والعلوم، بنها",
+            "hours": "8:30 ص - 4:00 م",
+            "desc": "مجمع الكليات بشارع فريد ندا بجوار كلية التجارة والعلوم. يشمل شؤون الطلاب والمدرجات والمعامل.",
+            "map_url": "https://maps.google.com/?q=Benha+Faculty+of+Computers+and+Artificial+Intelligence",
         },
         {
             "id": 2,
-            "name": "مستشفى بنها العام",
-            "category": "مستشفيات وعيادات",
-            "area": "وسط البلد",
+            "name": "مستشفى بنها الجامعي",
+            "category": "مستشفيات وصيدليات",
+            "area": "حي الفلل",
             "is_open": True,
-            "phone": "",
-            "address": "وسط مدينة بنها، القليوبية",
+            "phone": "0133221921",
+            "whatsapp": "",
+            "address": "حي الفلل، بنها، القليوبية",
             "hours": "24 ساعة",
-            "map_url": "https://maps.google.com/?q=Benha+General+Hospital"
+            "desc": "الاستقبال العام والطوارئ والعيادات الخارجية لخدمة أهالي بنها والقليوبية.",
+            "map_url": "https://maps.google.com/?q=Benha+University+Hospital",
         },
         {
             "id": 3,
-            "name": "صيدلية خدمة 24 ساعة - المحطة",
-            "category": "صيدليات",
+            "name": "مستشفى بنها العام",
+            "category": "مستشفيات وصيدليات",
             "area": "وسط البلد",
             "is_open": True,
             "phone": "",
-            "address": "ميدان المحطة / وسط البلد، بنها",
+            "whatsapp": "",
+            "address": "وسط مدينة بنها، القليوبية",
             "hours": "24 ساعة",
-            "map_url": "https://maps.google.com/?q=Benha+Station"
+            "desc": "مستشفى عام يقدم خدمات الطوارئ والباطنة والجراحة والعيادات التخصصية.",
+            "map_url": "https://maps.google.com/?q=Benha+General+Hospital",
         },
         {
             "id": 4,
-            "name": "صيدلية بنها الجديدة",
-            "category": "صيدليات",
-            "area": "بنها الجديدة",
+            "name": "صيدلية خدمة 24 ساعة - المحطة",
+            "category": "مستشفيات وصيدليات",
+            "area": "وسط البلد",
             "is_open": True,
             "phone": "",
-            "address": "بنها الجديدة، بنها",
-            "hours": "09:00 صباحاً - 12:00 منتصف الليل",
-            "map_url": "https://maps.google.com/?q=New+Benha"
+            "whatsapp": "",
+            "address": "ميدان المحطة / وسط البلد، بنها",
+            "hours": "24 ساعة",
+            "desc": "خدمات دوائية وصرف روشتات ومستلزمات طبية على مدار اليوم.",
+            "map_url": "https://maps.google.com/?q=Benha+Station",
         },
         {
             "id": 5,
-            "name": "مطعم كشري ومكرونات - سعد زغلول",
-            "category": "مطاعم",
-            "area": "وسط البلد",
+            "name": "صيدلية بنها الجديدة",
+            "category": "مستشفيات وصيدليات",
+            "area": "بنها الجديدة",
             "is_open": True,
             "phone": "",
-            "address": "شارع سعد زغلول، وسط البلد، بنها",
-            "hours": "11:00 صباحاً - 12:30 منتصف الليل",
-            "map_url": "https://maps.google.com/?q=Saad+Zaghloul+Benha"
+            "whatsapp": "",
+            "address": "بنها الجديدة، بنها",
+            "hours": "09:00 صباحاً - 12:00 منتصف الليل",
+            "desc": "صيدلية متكاملة لخدمة سكان منطقة بنها الجديدة.",
+            "map_url": "https://maps.google.com/?q=New+Benha",
         },
         {
             "id": 6,
-            "name": "مطعم بيتزا وفطائر شرقي - فريد ندا",
-            "category": "مطاعم",
-            "area": "شارع فريد ندا",
-            "is_open": True,
-            "phone": "",
-            "address": "شارع فريد ندا، بنها",
-            "hours": "12:00 ظهراً - 01:00 صباحاً",
-            "map_url": "https://maps.google.com/?q=Farid+Nada+Street+Benha"
-        },
-        {
-            "id": 7,
-            "name": "مطعم سوري (شاورما وبروست)",
-            "category": "مطاعم",
+            "name": "مطعم كشري ومكرونات - سعد زغلول",
+            "category": "مطاعم وكافيهات",
             "area": "وسط البلد",
             "is_open": True,
             "phone": "",
-            "address": "قرب محطة قطار بنها، وسط البلد",
-            "hours": "12:00 ظهراً - 02:00 صباحاً",
-            "map_url": "https://maps.google.com/?q=Benha+Train+Station"
+            "whatsapp": "",
+            "address": "شارع سعد زغلول، وسط البلد، بنها",
+            "hours": "11:00 صباحاً - 12:30 منتصف الليل",
+            "desc": "كشري ومكرونات ووجبات سريعة في قلب وسط البلد.",
+            "map_url": "https://maps.google.com/?q=Saad+Zaghloul+Benha",
+        },
+        {
+            "id": 7,
+            "name": "مطعم بيتزا وفطائر شرقي - فريد ندا",
+            "category": "مطاعم وكافيهات",
+            "area": "فريد ندا",
+            "is_open": True,
+            "phone": "",
+            "whatsapp": "",
+            "address": "شارع فريد ندا، بنها",
+            "hours": "12:00 ظهراً - 01:00 صباحاً",
+            "desc": "فطائر شرقية وبيتزا وسندوتشات تناسب الطلاب والعائلات.",
+            "map_url": "https://maps.google.com/?q=Farid+Nada+Street+Benha",
         },
         {
             "id": 8,
-            "name": "مطعم أسماك ومأكولات بحرية - الكورنيش",
-            "category": "مطاعم",
-            "area": "كورنيش النيل",
+            "name": "مطعم سوري (شاورما وبروست)",
+            "category": "مطاعم وكافيهات",
+            "area": "وسط البلد",
             "is_open": True,
             "phone": "",
-            "address": "كورنيش النيل، بنها",
-            "hours": "12:00 ظهراً - 12:00 منتصف الليل",
-            "map_url": "https://maps.google.com/?q=Nile+Corniche+Benha"
+            "whatsapp": "",
+            "address": "قرب محطة قطار بنها، وسط البلد",
+            "hours": "12:00 ظهراً - 02:00 صباحاً",
+            "desc": "شاورما وبروست ووجبات سريعة قريبة من محطة القطار.",
+            "map_url": "https://maps.google.com/?q=Benha+Train+Station",
         },
         {
             "id": 9,
-            "name": "مطعم كبدة ومخ وسجق - أتريب",
-            "category": "مطاعم",
-            "area": "أتريب",
-            "is_open": True,
-            "phone": "",
-            "address": "منطقة أتريب، بنها",
-            "hours": "01:00 ظهراً - 01:00 صباحاً",
-            "map_url": "https://maps.google.com/?q=Atrib+Benha"
-        },
-        {
-            "id": 10,
-            "name": "كافيه ومشروبات - الكورنيش",
-            "category": "كافيهات",
+            "name": "مطعم أسماك ومأكولات بحرية - الكورنيش",
+            "category": "مطاعم وكافيهات",
             "area": "كورنيش النيل",
             "is_open": True,
             "phone": "",
+            "whatsapp": "",
             "address": "كورنيش النيل، بنها",
-            "hours": "08:00 صباحاً - 01:00 صباحاً",
-            "map_url": "https://maps.google.com/?q=Nile+Corniche+Benha"
+            "hours": "12:00 ظهراً - 12:00 منتصف الليل",
+            "desc": "مأكولات بحرية وأسماك بإطلالة مباشرة على كورنيش النيل.",
+            "map_url": "https://maps.google.com/?q=Nile+Corniche+Benha",
+        },
+        {
+            "id": 10,
+            "name": "مطعم كبدة ومخ وسجق - أتريب",
+            "category": "مطاعم وكافيهات",
+            "area": "أتريب",
+            "is_open": True,
+            "phone": "",
+            "whatsapp": "",
+            "address": "منطقة أتريب، بنها",
+            "hours": "01:00 ظهراً - 01:00 صباحاً",
+            "desc": "كبدة ومخ وسجق ومشويات في منطقة أتريب.",
+            "map_url": "https://maps.google.com/?q=Atrib+Benha",
         },
         {
             "id": 11,
-            "name": "محل حلويات شرقية وغربية - فريد ندا",
-            "category": "حلويات",
-            "area": "شارع فريد ندا",
+            "name": "كافيه ومشروبات - الكورنيش",
+            "category": "مطاعم وكافيهات",
+            "area": "كورنيش النيل",
             "is_open": True,
             "phone": "",
-            "address": "شارع فريد ندا، بنها",
-            "hours": "10:00 صباحاً - 12:00 منتصف الليل",
-            "map_url": "https://maps.google.com/?q=Farid+Nada+Street+Benha"
+            "whatsapp": "",
+            "address": "كورنيش النيل، بنها",
+            "hours": "08:00 صباحاً - 01:00 صباحاً",
+            "desc": "مشروبات ساخنة وباردة وجلسات مريحة على الكورنيش.",
+            "map_url": "https://maps.google.com/?q=Nile+Corniche+Benha",
         },
         {
             "id": 12,
             "name": "مكتبة وتصوير مستندات - جامعة بنها",
-            "category": "خدمات وطلاب",
+            "category": "خدمات ومرافق",
             "area": "حي الفلل",
             "is_open": True,
             "phone": "",
+            "whatsapp": "",
             "address": "محيط جامعة بنها / حي الفلل",
             "hours": "08:30 صباحاً - 10:00 مساءً",
-            "map_url": "https://maps.google.com/?q=Benha+University"
+            "desc": "طباعة وتصوير مستندات وأدوات مكتبية لطلاب الجامعة.",
+            "map_url": "https://maps.google.com/?q=Benha+University",
         },
         {
             "id": 13,
             "name": "موقف بنها الرئيسي",
-            "category": "مواصلات",
+            "category": "مواقف ومواصلات",
             "area": "وسط البلد",
             "is_open": True,
-            "phone": "",
+            "phone": "0133230000",
+            "whatsapp": "",
             "address": "الموقف الرئيسي، بنها",
             "hours": "24 ساعة",
-            "map_url": "https://maps.google.com/?q=Benha+Bus+Station"
+            "desc": "نقطة انطلاق رئيسية لخطوط السرفيس والمواصلات الداخلية والخارجية.",
+            "map_url": "https://maps.google.com/?q=Benha+Bus+Station",
         },
         {
             "id": 14,
             "name": "محطة قطار بنها",
-            "category": "مواصلات",
+            "category": "مواقف ومواصلات",
             "area": "وسط البلد",
             "is_open": True,
             "phone": "",
+            "whatsapp": "",
             "address": "ميدان المحطة، وسط بنها",
             "hours": "24 ساعة",
-            "map_url": "https://maps.google.com/?q=Benha+Railway+Station"
+            "desc": "محطة قطارات رئيسية تربط بنها بالقاهرة والإسكندرية ومدن الدلتا.",
+            "map_url": "https://maps.google.com/?q=Benha+Railway+Station",
         },
     ]
 
-# 5. نافذة تفاصيل المكان (Modal Dialog)
+
 @st.dialog("تفاصيل المكان")
 def show_place_details(place):
     st.subheader(place["name"])
-    st.caption(f"التصنيف: {place['category']} | المنطقة: {place['area']}")
+    st.caption(f"التصنيف: {place['category']} | المنطقة: بنها - {place['area']}")
     st.divider()
-    st.write(f"📍 **العنوان التفصيلي:** {place['address']}")
-    st.write(f"🕒 **مواعيد العمل:** {place['hours']}")
-    st.write(f"📞 **رقم الهاتف:** `{place['phone']}`")
+    st.write(f"📝 **نبذة:** {place.get('desc') or 'لا يوجد وصف إضافي.'}")
+    st.write(f"📍 **العنوان:** {place.get('address') or 'غير محدد'}")
+    st.write(f"🕒 **مواعيد العمل:** {place.get('hours') or 'غير محدد'}")
 
-    wa_target = place.get("whatsapp") or place.get("phone", "")
+    phone = (place.get("phone") or "").strip()
+    wa_raw = (place.get("whatsapp") or phone).strip()
+    wa_digits = "".join(ch for ch in wa_raw if ch.isdigit())
+    wa_clean = f"2{wa_digits.lstrip('0')}" if wa_digits.startswith("0") else wa_digits
+
+    st.write(f"📞 **رقم الهاتف:** `{phone or 'غير متوفر'}`")
 
     col1, col2, col3 = st.columns(3)
     with col1:
-        st.link_button("📞 اتصال", f"tel:{place['phone']}", use_container_width=True)
+        if phone:
+            st.link_button("📞 اتصال", f"tel:{phone}", use_container_width=True)
+        else:
+            st.button("📞 لا يوجد رقم", disabled=True, use_container_width=True, key=f"dlg_call_{place['id']}")
     with col2:
-        st.link_button("💬 واتساب", f"https://wa.me/{wa_target}", use_container_width=True)
+        if wa_clean:
+            st.link_button("💬 واتساب", f"https://wa.me/{wa_clean}", use_container_width=True)
+        else:
+            st.button("💬 غير متاح", disabled=True, use_container_width=True, key=f"dlg_wa_{place['id']}")
     with col3:
-        st.link_button("🗺️ الخريطة", place["map_url"], use_container_width=True)
+        map_link = place.get("map_url") or f"https://maps.google.com/?q={urllib.parse.quote(place['name'] + ' بنها')}"
+        st.link_button("🗺️ الخريطة", map_link, use_container_width=True)
 
-# 2. أولوية الوصول السريع: شريط الطوارئ العلوي
-st.title("📍 دليل المدينة السريع")
-with st.expander("🚨 أرقام الطوارئ السريعة (اضغط للاتصال الفوري)", expanded=False):
-    c1, c2, c3 = st.columns(3)
-    with c1:
-        st.markdown('<a href="tel:123" class="emergency-btn">🚑 الإسعاف (123)</a>', unsafe_allow_html=True)
-    with c2:
-        st.markdown('<a href="tel:122" class="emergency-btn">🚓 النجدة (122)</a>', unsafe_allow_html=True)
-    with c3:
-        st.markdown('<a href="tel:180" class="emergency-btn">🚒 المطافئ (180)</a>', unsafe_allow_html=True)
 
-# شريط التنقل الرئيسي
-tab_explore, tab_transport, tab_add = st.tabs(["🔍 استكشاف الأماكن", "🚐 خطوط المواصلات", "➕ إضافة مكان"])
+# 4. Hero Section
+st.markdown(
+    """
+    <div class="dallni-hero">
+        <div class="dallni-badge">📍 نسخة مدينة بنها — القليوبية</div>
+        <h1>دَلّني <span>DALLNI</span> — كل أماكن وأرقام بنها في مكان واحد</h1>
+        <p>ابحث فورًا عن المطاعم، الكافيهات، المستشفيات، كليات جامعة بنها، خطوط الموقف، وأرقام الطوارئ بسهولة.</p>
+    </div>
+    """,
+    unsafe_allow_html=True,
+)
 
-# --- التبويب الأول: البحث، الفلترة، والكروت ---
-with tab_explore:
-    # 3. نظام البحث والفلترة
-    search_query = st.text_input("ابحث بالاسم أو الخدمة...", placeholder="مثال: صيدلية، مطعم، سباك...")
+# 5. التبويبات الرئيسية
+tab_dir, tab_info, tab_add = st.tabs(
+    ["🧭 الدليل الشامل", "🚐 المواصلات والطوارئ", "➕ أضف مكانك"]
+)
 
-    f_col1, f_col2, f_col3 = st.columns([2, 2, 1.5])
-    with f_col1:
-        areas = ["الكل"] + list(set(p["area"] for p in st.session_state.places))
-        selected_area = st.selectbox("المنطقة", areas)
-    with f_col2:
-        categories = ["الكل"] + list(set(p["category"] for p in st.session_state.places))
-        selected_cat = st.selectbox("التصنيف", categories)
-    with f_col3:
-        st.write("")
-        only_open = st.toggle("مفتوح الآن")
+with tab_dir:
+    # شريط البحث والفلترة
+    c_search, c_area, c_cat = st.columns([2.2, 1.3, 1.3])
+    with c_search:
+        search_query = st.text_input(
+            "ابحث بالاسم أو الخدمة أو المنطقة",
+            placeholder="مثال: مستشفى، مطعم، موقف، الكورنيش...",
+        ).strip()
+    with c_area:
+        areas_list = ["الكل"] + sorted({p["area"] for p in st.session_state.places if p.get("area")})
+        selected_area = st.selectbox("المنطقة في بنها", areas_list)
+    with c_cat:
+        categories_list = [
+            "الكل",
+            "مطاعم وكافيهات",
+            "مستشفيات وصيدليات",
+            "كليات جامعة بنها",
+            "مواقف ومواصلات",
+            "خدمات ومرافق",
+        ]
+        # دمج أي تصنيفات إضافية أضيفت حديثًا
+        for p in st.session_state.places:
+            if p.get("category") and p["category"] not in categories_list:
+                categories_list.append(p["category"])
+        selected_cat = st.selectbox("التصنيف", categories_list)
 
-    # تطبيق الفلترة
+    c_open, c_count = st.columns([1.2, 2.8])
+    with c_open:
+        only_open = st.toggle("مفتوح الآن فقط")
+
     filtered_places = []
     for p in st.session_state.places:
-        if search_query and search_query not in p["name"] and search_query not in p["category"]:
+        q = search_query.lower()
+        haystack = f"{p.get('name', '')} {p.get('category', '')} {p.get('area', '')} {p.get('desc', '')} {p.get('address', '')}".lower()
+        if q and q not in haystack:
             continue
-        if selected_area != "الكل" and p["area"] != selected_area:
+        if selected_area != "الكل" and p.get("area") != selected_area:
             continue
-        if selected_cat != "الكل" and p["category"] != selected_cat:
+        if selected_cat != "الكل" and p.get("category") != selected_cat:
             continue
-        if only_open and not p["is_open"]:
+        if only_open and not p.get("is_open", True):
             continue
         filtered_places.append(p)
 
+    with c_count:
+        st.markdown(
+            f"<div style='padding-top: 8px; font-weight: 700; color: #0F766E;'>عدد النتائج: {len(filtered_places)} مكان</div>",
+            unsafe_allow_html=True,
+        )
+
     st.divider()
 
-    # 9. حالات الواجهة: لا توجد نتائج
     if not filtered_places:
-        st.info("😕 لا توجد نتائج مطابقة لبحثك. جرب تغيير الفلاتر أو البحث بكلمة أخرى.")
+        st.info("😕 لم نجد نتائج مطابقة لبحثك. جرب تغيير التصنيف أو المنطقة أو أضف المكان من تبويب (أضف مكانك).")
     else:
-        # 4. تصميم الكروت (Cards)
-        for place in filtered_places:
-            status_html = '<span class="badge-open">● مفتوح الآن</span>' if place["is_open"] else '<span class="badge-closed">● مغلق</span>'
+        # عرض الكروت في عمودين على الشاشات الواسعة وعمود واحد على الموبايل
+        cols = st.columns(2)
+        for idx, place in enumerate(filtered_places):
+            with cols[idx % 2]:
+                cat_name = place.get("category", "خدمات")
+                if "مستشفيات" in cat_name or "صيدليات" in cat_name:
+                    pill_cls = "cat-pill danger"
+                elif "مواقف" in cat_name or "مواصلات" in cat_name:
+                    pill_cls = "cat-pill gold"
+                else:
+                    pill_cls = "cat-pill"
 
-            st.markdown(f"""
-            <div class="place-card">
-                <div style="display: flex; justify-content: space-between; align-items: center;">
-                    <h4 style="margin:0;">{place['name']}</h4>
-                    {status_html}
-                </div>
-                <p style="color: #666; font-size: 0.9em; margin: 6px 0;">
-                    🏷️ {place['category']} &nbsp;|&nbsp; 📍 {place['area']} &nbsp;|&nbsp; 📞 {place['phone']}
-                </p>
-                <div style="margin-top: 10px;">
-                    <a href="tel:{place['phone']}" class="action-link call-btn">📞 اتصال</a>
-                    <a href="https://wa.me/{place.get('whatsapp') or place.get('phone', '')}" target="_blank" class="action-link wa-btn">💬 واتساب</a>
-                </div>
-            </div>
-            """, unsafe_allow_html=True)
+                is_open = place.get("is_open", True)
+                status_badge = (
+                    '<span class="status-open">● مفتوح الآن</span>'
+                    if is_open
+                    else '<span class="status-closed">● مغلق</span>'
+                )
 
-            if st.button(f"عرض التفاصيل والموقع لـ ({place['name']})", key=f"btn_{place['id']}"):
-                show_place_details(place)
+                phone = (place.get("phone") or "").strip()
+                wa_raw = (place.get("whatsapp") or phone).strip()
+                wa_digits = "".join(ch for ch in wa_raw if ch.isdigit())
+                wa_clean = f"2{wa_digits.lstrip('0')}" if wa_digits.startswith("0") else wa_digits
 
-# --- التبويب الثاني: قسم المواصلات (المتطلب 6) ---
-with tab_transport:
-    st.subheader("🚐 خطوط السرفيس والمواقف")
-    routes = [
-        {"from": "الموقف الرئيسي", "to": "وسط البلد", "stops": "شارع المحطة ← ميدان الساعة ← البنك الأهلي", "fare": "5 جنيه"},
-        {"from": "حي الزهور", "to": "المنطقة الصناعية", "stops": "المدرسة الثانوية ← المستشفى العام ← الكوبري", "fare": "6 جنيه"},
-    ]
-    for r in routes:
-        st.markdown(f"""
-        <div class="place-card">
-            <h4 style="margin:0; color:#0f4c81;">🟢 {r['from']} &nbsp;⬅️&nbsp; 🔴 {r['to']}</h4>
-            <p style="margin: 8px 0; font-size: 0.95em;"><b>نقاط المرور:</b> {r['stops']}</p>
-            <span style="background:#f1f3f4; padding:4px 10px; border-radius:6px; font-size:0.85em;">💵 الأجرة التقديرية: {r['fare']}</span>
-        </div>
-        """, unsafe_allow_html=True)
+                phone_line = f"📞 {phone}" if phone else "📞 الرقم غير مضاف بعد"
+                hours_line = f"🕒 {place.get('hours') or 'غير محدد'}"
+                desc_line = place.get("desc") or place.get("address") or ""
 
-# --- التبويب الثالث: نموذج إضافة مكان (المتطلب 8 و 9) ---
-with tab_add:
-    st.subheader("➕ أضف مكاناً جديداً للدليل")
-    with st.form("add_place_form", clear_on_submit=True):
-        new_name = st.text_input("اسم المكان *")
-        col_a, col_b = st.columns(2)
-        with col_a:
-            new_cat = st.selectbox("التصنيف *", ["صيدليات", "مطاعم", "خدمات وصيانة", "عيادات", "سوبر ماركت"])
-        with col_b:
-            new_area = st.text_input("المنطقة / الحي *")
+                links_html = ""
+                if phone:
+                    links_html += f'<a href="tel:{phone}" class="d-btn d-btn-call">📞 اتصال</a>'
+                if wa_clean:
+                    links_html += f'<a href="https://wa.me/{wa_clean}" target="_blank" class="d-btn d-btn-wa">💬 واتساب</a>'
+                map_link = place.get("map_url") or f"https://maps.google.com/?q={urllib.parse.quote(place['name'] + ' بنها')}"
+                links_html += f'<a href="{map_link}" target="_blank" class="d-btn d-btn-map">🗺️ الخريطة</a>'
 
-        col_c, col_d = st.columns(2)
-        with col_c:
-            new_phone = st.text_input("رقم الهاتف *")
-        with col_d:
-            new_hours = st.text_input("مواعيد العمل", placeholder="مثال: 9 ص - 11 م")
+                st.markdown(
+                    f"""
+                    <div class="dallni-card">
+                        <div class="card-header-row">
+                            <div>
+                                <span class="{pill_cls}">{cat_name}</span>
+                                <h4 class="place-name">{place['name']}</h4>
+                                <div class="place-sub">📍 بنها — {place.get('area', '')}</div>
+                            </div>
+                            {status_badge}
+                        </div>
+                        <p class="place-desc">{desc_line}</p>
+                        <div class="phone-strip">{phone_line} &nbsp;|&nbsp; {hours_line}</div>
+                        <div class="action-links">{links_html}</div>
+                    </div>
+                    """,
+                    unsafe_allow_html=True,
+                )
 
-        new_address = st.text_input("العنوان التفصيلي")
-        submitted = st.form_submit_button("حفظ ونشر المكان")
+                if st.button(f"عرض التفاصيل الكاملة — {place['name']}", key=f"details_btn_{place['id']}"):
+                    show_place_details(place)
 
-        if submitted:
-            if not new_name or not new_area or not new_phone:
-                st.error("⚠️ يرجى ملء الحقول الأساسية (الاسم، المنطقة، الهاتف).")
-            else:
-                with st.spinner("جاري إضافة المكان..."):
-                    time.sleep(0.8)
-                    st.session_state.places.append({
-                        "id": len(st.session_state.places) + 1,
-                        "name": new_name,
-                        "category": new_cat,
-                        "area": new_area,
-                        "is_open": True,
-                        "phone": new_phone,
-                        "whatsapp": f"2{new_phone}" if new_phone.startswith("0") else new_phone,
-                        "address": new_address or "غير محدد",
-                        "hours": new_hours or "غير محدد",
-                        "map_url": "https://maps.google.com"
-                    })
-                st.success("✅ تمت الإضافة بنجاح! يمكنك رؤيته في تبويب استكشاف الأماكن.")
-        
+with tab_info:
+    col_t, col_e = st.columns(2)
+
+    with col_t:
+        st.subheader("🚐 خطوط السرفيس والمواقف في بنها")
+        routes = [
+            {
+                "from": "الموقف العمومي الجديد (الزراعة)",
+                "to": "القاهرة والدلتا",
+                "stops": "خطوط: القاهرة (عبود/المؤسسة) - طنطا - الزقازيق - المنصورة - شبين الكوم",
+                "fare": "موقف رئيسي",
+            },
+            {
+                "from": "المحطة",
+                "to": "الفلل والجامعة",
+            
