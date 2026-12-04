@@ -71,165 +71,162 @@ st.markdown("""
 
 # بيانات مبدئية في الذاكرة (Session State)
 if "places" not in st.session_state:
-                    st.session_state.places = [
-            {
-                "id": 1,
-                "name": "مستشفى بنها الجامعي",
-                "category": "مستشفيات وعيادات",
-                "area": "حي الفلل",
-                "is_open": True,
-                "phone": "",
-                "address": "حي الفلل، بنها، القليوبية",
-                "hours": "24 ساعة",
-                "map_url": "https://maps.google.com/?q=Benha+University+Hospital"
-            },
-            {
-                "id": 2,
-                "name": "مستشفى بنها العام",
-                "category": "مستشفيات وعيادات",
-                "area": "وسط البلد",
-                "is_open": True,
-                "phone": "",
-                "address": "وسط مدينة بنها، القليوبية",
-                "hours": "24 ساعة",
-                "map_url": "https://maps.google.com/?q=Benha+General+Hospital"
-            },
-            {
-                "id": 3,
-                "name": "صيدلية خدمة 24 ساعة - المحطة",
-                "category": "صيدليات",
-                "area": "وسط البلد",
-                "is_open": True,
-                "phone": "",
-                "address": "ميدان المحطة / وسط البلد، بنها",
-                "hours": "24 ساعة",
-                "map_url": "https://maps.google.com/?q=Benha+Station"
-            },
-            {
-                "id": 4,
-                "name": "صيدلية بنها الجديدة",
-                "category": "صيدليات",
-                "area": "بنها الجديدة",
-                "is_open": True,
-                "phone": "",
-                "address": "بنها الجديدة، بنها",
-                "hours": "09:00 صباحاً - 12:00 منتصف الليل",
-                "map_url": "https://maps.google.com/?q=New+Benha"
-            },
-            {
-                "id": 5,
-                "name": "مطعم كشري ومكرونات - سعد زغلول",
-                "category": "مطاعم",
-                "area": "وسط البلد",
-                "is_open": True,
-                "phone": "",
-                "address": "شارع سعد زغلول، وسط البلد، بنها",
-                "hours": "11:00 صباحاً - 12:30 منتصف الليل",
-                "map_url": "https://maps.google.com/?q=Saad+Zaghloul+Benha"
-            },
-            {
-                "id": 6,
-                "name": "مطعم بيتزا وفطائر شرقي - فريد ندا",
-                "category": "مطاعم",
-                "area": "شارع فريد ندا",
-                "is_open": True,
-                "phone": "",
-                "address": "شارع فريد ندا، بنها",
-                "hours": "12:00 ظهراً - 01:00 صباحاً",
-                "map_url": "https://maps.google.com/?q=Farid+Nada+Street+Benha"
-            },
-            {
-                "id": 7,
-                "name": "مطعم سوري (شاورما وبروست)",
-                "category": "مطاعم",
-                "area": "وسط البلد",
-                "is_open": True,
-                "phone": "",
-                "address": "قرب محطة قطار بنها، وسط البلد",
-                "hours": "12:00 ظهراً - 02:00 صباحاً",
-                "map_url": "https://maps.google.com/?q=Benha+Train+Station"
-            },
-            {
-                "id": 8,
-                "name": "مطعم أسماك ومأكولات بحرية - الكورنيش",
-                "category": "مطاعم",
-                "area": "كورنيش النيل",
-                "is_open": True,
-                "phone": "",
-                "address": "كورنيش النيل، بنها",
-                "hours": "12:00 ظهراً - 12:00 منتصف الليل",
-                "map_url": "https://maps.google.com/?q=Nile+Corniche+Benha"
-            },
-            {
-                "id": 9,
-                "name": "مطعم كبدة ومخ وسجق - أتريب",
-                "category": "مطاعم",
-                "area": "أتريب",
-                "is_open": True,
-                "phone": "",
-                "address": "منطقة أتريب، بنها",
-                "hours": "01:00 ظهراً - 01:00 صباحاً",
-                "map_url": "https://maps.google.com/?q=Atrib+Benha"
-            },
-            {
-                "id": 10,
-                "name": "كافيه ومشروبات - الكورنيش",
-                "category": "كافيهات",
-                "area": "كورنيش النيل",
-                "is_open": True,
-                "phone": "",
-                "address": "كورنيش النيل، بنها",
-                "hours": "08:00 صباحاً - 01:00 صباحاً",
-                "map_url": "https://maps.google.com/?q=Nile+Corniche+Benha"
-            },
-            {
-                "id": 11,
-                "name": "محل حلويات شرقية وغربية - فريد ندا",
-                "category": "حلويات",
-                "area": "شارع فريد ندا",
-                "is_open": True,
-                "phone": "",
-                "address": "شارع فريد ندا، بنها",
-                "hours": "10:00 صباحاً - 12:00 منتصف الليل",
-                "map_url": "https://maps.google.com/?q=Farid+Nada+Street+Benha"
-            },
-            {
-                "id": 12,
-                "name": "مكتبة وتصوير مستندات - جامعة بنها",
-                "category": "خدمات وطلاب",
-                "area": "حي الفلل",
-                "is_open": True,
-                "phone": "",
-                "address": "محيط جامعة بنها / حي الفلل",
-                "hours": "08:30 صباحاً - 10:00 مساءً",
-                "map_url": "https://maps.google.com/?q=Benha+University"
-            },
-            {
-                "id": 13,
-                "name": "موقف بنها الرئيسي",
-                "category": "مواصلات",
-                "area": "وسط البلد",
-                "is_open": True,
-                "phone": "",
-                "address": "الموقف الرئيسي، بنها",
-                "hours": "24 ساعة",
-                "map_url": "https://maps.google.com/?q=Benha+Bus+Station"
-            },
-            {
-                "id": 14,
-                "name": "محطة قطار بنها",
-                "category": "مواصلات",
-                "area": "وسط البلد",
-                "is_open": True,
-                "phone": "",
-                "address": "ميدان المحطة، وسط بنها",
-                "hours": "24 ساعة",
-                "map_url": "https://maps.google.com/?q=Benha+Railway+Station"
-            },
-                    ]
-    
-        
-    
+    st.session_state.places = [
+        {
+            "id": 1,
+            "name": "مستشفى بنها الجامعي",
+            "category": "مستشفيات وعيادات",
+            "area": "حي الفلل",
+            "is_open": True,
+            "phone": "",
+            "address": "حي الفلل، بنها، القليوبية",
+            "hours": "24 ساعة",
+            "map_url": "https://maps.google.com/?q=Benha+University+Hospital"
+        },
+        {
+            "id": 2,
+            "name": "مستشفى بنها العام",
+            "category": "مستشفيات وعيادات",
+            "area": "وسط البلد",
+            "is_open": True,
+            "phone": "",
+            "address": "وسط مدينة بنها، القليوبية",
+            "hours": "24 ساعة",
+            "map_url": "https://maps.google.com/?q=Benha+General+Hospital"
+        },
+        {
+            "id": 3,
+            "name": "صيدلية خدمة 24 ساعة - المحطة",
+            "category": "صيدليات",
+            "area": "وسط البلد",
+            "is_open": True,
+            "phone": "",
+            "address": "ميدان المحطة / وسط البلد، بنها",
+            "hours": "24 ساعة",
+            "map_url": "https://maps.google.com/?q=Benha+Station"
+        },
+        {
+            "id": 4,
+            "name": "صيدلية بنها الجديدة",
+            "category": "صيدليات",
+            "area": "بنها الجديدة",
+            "is_open": True,
+            "phone": "",
+            "address": "بنها الجديدة، بنها",
+            "hours": "09:00 صباحاً - 12:00 منتصف الليل",
+            "map_url": "https://maps.google.com/?q=New+Benha"
+        },
+        {
+            "id": 5,
+            "name": "مطعم كشري ومكرونات - سعد زغلول",
+            "category": "مطاعم",
+            "area": "وسط البلد",
+            "is_open": True,
+            "phone": "",
+            "address": "شارع سعد زغلول، وسط البلد، بنها",
+            "hours": "11:00 صباحاً - 12:30 منتصف الليل",
+            "map_url": "https://maps.google.com/?q=Saad+Zaghloul+Benha"
+        },
+        {
+            "id": 6,
+            "name": "مطعم بيتزا وفطائر شرقي - فريد ندا",
+            "category": "مطاعم",
+            "area": "شارع فريد ندا",
+            "is_open": True,
+            "phone": "",
+            "address": "شارع فريد ندا، بنها",
+            "hours": "12:00 ظهراً - 01:00 صباحاً",
+            "map_url": "https://maps.google.com/?q=Farid+Nada+Street+Benha"
+        },
+        {
+            "id": 7,
+            "name": "مطعم سوري (شاورما وبروست)",
+            "category": "مطاعم",
+            "area": "وسط البلد",
+            "is_open": True,
+            "phone": "",
+            "address": "قرب محطة قطار بنها، وسط البلد",
+            "hours": "12:00 ظهراً - 02:00 صباحاً",
+            "map_url": "https://maps.google.com/?q=Benha+Train+Station"
+        },
+        {
+            "id": 8,
+            "name": "مطعم أسماك ومأكولات بحرية - الكورنيش",
+            "category": "مطاعم",
+            "area": "كورنيش النيل",
+            "is_open": True,
+            "phone": "",
+            "address": "كورنيش النيل، بنها",
+            "hours": "12:00 ظهراً - 12:00 منتصف الليل",
+            "map_url": "https://maps.google.com/?q=Nile+Corniche+Benha"
+        },
+        {
+            "id": 9,
+            "name": "مطعم كبدة ومخ وسجق - أتريب",
+            "category": "مطاعم",
+            "area": "أتريب",
+            "is_open": True,
+            "phone": "",
+            "address": "منطقة أتريب، بنها",
+            "hours": "01:00 ظهراً - 01:00 صباحاً",
+            "map_url": "https://maps.google.com/?q=Atrib+Benha"
+        },
+        {
+            "id": 10,
+            "name": "كافيه ومشروبات - الكورنيش",
+            "category": "كافيهات",
+            "area": "كورنيش النيل",
+            "is_open": True,
+            "phone": "",
+            "address": "كورنيش النيل، بنها",
+            "hours": "08:00 صباحاً - 01:00 صباحاً",
+            "map_url": "https://maps.google.com/?q=Nile+Corniche+Benha"
+        },
+        {
+            "id": 11,
+            "name": "محل حلويات شرقية وغربية - فريد ندا",
+            "category": "حلويات",
+            "area": "شارع فريد ندا",
+            "is_open": True,
+            "phone": "",
+            "address": "شارع فريد ندا، بنها",
+            "hours": "10:00 صباحاً - 12:00 منتصف الليل",
+            "map_url": "https://maps.google.com/?q=Farid+Nada+Street+Benha"
+        },
+        {
+            "id": 12,
+            "name": "مكتبة وتصوير مستندات - جامعة بنها",
+            "category": "خدمات وطلاب",
+            "area": "حي الفلل",
+            "is_open": True,
+            "phone": "",
+            "address": "محيط جامعة بنها / حي الفلل",
+            "hours": "08:30 صباحاً - 10:00 مساءً",
+            "map_url": "https://maps.google.com/?q=Benha+University"
+        },
+        {
+            "id": 13,
+            "name": "موقف بنها الرئيسي",
+            "category": "مواصلات",
+            "area": "وسط البلد",
+            "is_open": True,
+            "phone": "",
+            "address": "الموقف الرئيسي، بنها",
+            "hours": "24 ساعة",
+            "map_url": "https://maps.google.com/?q=Benha+Bus+Station"
+        },
+        {
+            "id": 14,
+            "name": "محطة قطار بنها",
+            "category": "مواصلات",
+            "area": "وسط البلد",
+            "is_open": True,
+            "phone": "",
+            "address": "ميدان المحطة، وسط بنها",
+            "hours": "24 ساعة",
+            "map_url": "https://maps.google.com/?q=Benha+Railway+Station"
+        },
+    ]
 
 # 5. نافذة تفاصيل المكان (Modal Dialog)
 @st.dialog("تفاصيل المكان")
@@ -240,12 +237,14 @@ def show_place_details(place):
     st.write(f"📍 **العنوان التفصيلي:** {place['address']}")
     st.write(f"🕒 **مواعيد العمل:** {place['hours']}")
     st.write(f"📞 **رقم الهاتف:** `{place['phone']}`")
-    
+
+    wa_target = place.get("whatsapp") or place.get("phone", "")
+
     col1, col2, col3 = st.columns(3)
     with col1:
         st.link_button("📞 اتصال", f"tel:{place['phone']}", use_container_width=True)
     with col2:
-        st.link_button("💬 واتساب", f"https://wa.me/{place['whatsapp']}", use_container_width=True)
+        st.link_button("💬 واتساب", f"https://wa.me/{wa_target}", use_container_width=True)
     with col3:
         st.link_button("🗺️ الخريطة", place["map_url"], use_container_width=True)
 
@@ -267,7 +266,7 @@ tab_explore, tab_transport, tab_add = st.tabs(["🔍 استكشاف الأماك
 with tab_explore:
     # 3. نظام البحث والفلترة
     search_query = st.text_input("ابحث بالاسم أو الخدمة...", placeholder="مثال: صيدلية، مطعم، سباك...")
-    
+
     f_col1, f_col2, f_col3 = st.columns([2, 2, 1.5])
     with f_col1:
         areas = ["الكل"] + list(set(p["area"] for p in st.session_state.places))
@@ -301,7 +300,7 @@ with tab_explore:
         # 4. تصميم الكروت (Cards)
         for place in filtered_places:
             status_html = '<span class="badge-open">● مفتوح الآن</span>' if place["is_open"] else '<span class="badge-closed">● مغلق</span>'
-            
+
             st.markdown(f"""
             <div class="place-card">
                 <div style="display: flex; justify-content: space-between; align-items: center;">
@@ -314,9 +313,10 @@ with tab_explore:
                 <div style="margin-top: 10px;">
                     <a href="tel:{place['phone']}" class="action-link call-btn">📞 اتصال</a>
                     <a href="https://wa.me/{place.get('whatsapp') or place.get('phone', '')}" target="_blank" class="action-link wa-btn">💬 واتساب</a>
+                </div>
             </div>
             """, unsafe_allow_html=True)
-            
+
             if st.button(f"عرض التفاصيل والموقع لـ ({place['name']})", key=f"btn_{place['id']}"):
                 show_place_details(place)
 
@@ -346,16 +346,16 @@ with tab_add:
             new_cat = st.selectbox("التصنيف *", ["صيدليات", "مطاعم", "خدمات وصيانة", "عيادات", "سوبر ماركت"])
         with col_b:
             new_area = st.text_input("المنطقة / الحي *")
-            
+
         col_c, col_d = st.columns(2)
         with col_c:
             new_phone = st.text_input("رقم الهاتف *")
         with col_d:
             new_hours = st.text_input("مواعيد العمل", placeholder="مثال: 9 ص - 11 م")
-            
+
         new_address = st.text_input("العنوان التفصيلي")
         submitted = st.form_submit_button("حفظ ونشر المكان")
-        
+
         if submitted:
             if not new_name or not new_area or not new_phone:
                 st.error("⚠️ يرجى ملء الحقول الأساسية (الاسم، المنطقة، الهاتف).")
@@ -374,4 +374,5 @@ with tab_add:
                         "hours": new_hours or "غير محدد",
                         "map_url": "https://maps.google.com"
                     })
-                st.success("✅ تمت الإضافة بنجاح! يمكنك رؤيته الآن في تبويب الاستكشاف.")
+                st.success("✅ تمت الإضافة بنجاح! يمكنك رؤيته في تبويب استكشاف الأماكن.")
+        
