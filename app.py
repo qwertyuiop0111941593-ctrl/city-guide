@@ -71,26 +71,165 @@ st.markdown("""
 
 # بيانات مبدئية في الذاكرة (Session State)
 if "places" not in st.session_state:
-    st.session_state.places = [
-        {
-            "id": 1, "name": "صيدلية الشفاء", "category": "صيدليات", "area": "وسط البلد",
-            "is_open": True, "phone": "01000000001", "whatsapp": "201000000001",
-            "address": "شارع المحطة الرئيسي، بجوار البنك الأهلي",
-            "hours": "24 ساعة", "map_url": "https://maps.google.com"
-        },
-        {
-            "id": 2, "name": "مطعم البركة", "category": "مطاعم", "area": "حي الزهور",
-            "is_open": True, "phone": "01000000002", "whatsapp": "201000000002",
-            "address": "شارع 15، أمام مدرسة النيل",
-            "hours": "12:00 ظهراً - 2:00 صباحاً", "map_url": "https://maps.google.com"
-        },
-        {
-            "id": 3, "name": "مركز صيانة النور", "category": "خدمات وصيانة", "area": "المنطقة الصناعية",
-            "is_open": False, "phone": "01000000003", "whatsapp": "201000000003",
-            "address": "بلوك 4، بجوار موقف السرفيس",
-            "hours": "9:00 صباحاً - 6:00 مساءً", "map_url": "https://maps.google.com"
-        }
-    ]
+                    st.session_state.places = [
+            {
+                "id": 1,
+                "name": "مستشفى بنها الجامعي",
+                "category": "مستشفيات وعيادات",
+                "area": "حي الفلل",
+                "is_open": True,
+                "phone": "",
+                "address": "حي الفلل، بنها، القليوبية",
+                "hours": "24 ساعة",
+                "map_url": "https://maps.google.com/?q=Benha+University+Hospital"
+            },
+            {
+                "id": 2,
+                "name": "مستشفى بنها العام",
+                "category": "مستشفيات وعيادات",
+                "area": "وسط البلد",
+                "is_open": True,
+                "phone": "",
+                "address": "وسط مدينة بنها، القليوبية",
+                "hours": "24 ساعة",
+                "map_url": "https://maps.google.com/?q=Benha+General+Hospital"
+            },
+            {
+                "id": 3,
+                "name": "صيدلية خدمة 24 ساعة - المحطة",
+                "category": "صيدليات",
+                "area": "وسط البلد",
+                "is_open": True,
+                "phone": "",
+                "address": "ميدان المحطة / وسط البلد، بنها",
+                "hours": "24 ساعة",
+                "map_url": "https://maps.google.com/?q=Benha+Station"
+            },
+            {
+                "id": 4,
+                "name": "صيدلية بنها الجديدة",
+                "category": "صيدليات",
+                "area": "بنها الجديدة",
+                "is_open": True,
+                "phone": "",
+                "address": "بنها الجديدة، بنها",
+                "hours": "09:00 صباحاً - 12:00 منتصف الليل",
+                "map_url": "https://maps.google.com/?q=New+Benha"
+            },
+            {
+                "id": 5,
+                "name": "مطعم كشري ومكرونات - سعد زغلول",
+                "category": "مطاعم",
+                "area": "وسط البلد",
+                "is_open": True,
+                "phone": "",
+                "address": "شارع سعد زغلول، وسط البلد، بنها",
+                "hours": "11:00 صباحاً - 12:30 منتصف الليل",
+                "map_url": "https://maps.google.com/?q=Saad+Zaghloul+Benha"
+            },
+            {
+                "id": 6,
+                "name": "مطعم بيتزا وفطائر شرقي - فريد ندا",
+                "category": "مطاعم",
+                "area": "شارع فريد ندا",
+                "is_open": True,
+                "phone": "",
+                "address": "شارع فريد ندا، بنها",
+                "hours": "12:00 ظهراً - 01:00 صباحاً",
+                "map_url": "https://maps.google.com/?q=Farid+Nada+Street+Benha"
+            },
+            {
+                "id": 7,
+                "name": "مطعم سوري (شاورما وبروست)",
+                "category": "مطاعم",
+                "area": "وسط البلد",
+                "is_open": True,
+                "phone": "",
+                "address": "قرب محطة قطار بنها، وسط البلد",
+                "hours": "12:00 ظهراً - 02:00 صباحاً",
+                "map_url": "https://maps.google.com/?q=Benha+Train+Station"
+            },
+            {
+                "id": 8,
+                "name": "مطعم أسماك ومأكولات بحرية - الكورنيش",
+                "category": "مطاعم",
+                "area": "كورنيش النيل",
+                "is_open": True,
+                "phone": "",
+                "address": "كورنيش النيل، بنها",
+                "hours": "12:00 ظهراً - 12:00 منتصف الليل",
+                "map_url": "https://maps.google.com/?q=Nile+Corniche+Benha"
+            },
+            {
+                "id": 9,
+                "name": "مطعم كبدة ومخ وسجق - أتريب",
+                "category": "مطاعم",
+                "area": "أتريب",
+                "is_open": True,
+                "phone": "",
+                "address": "منطقة أتريب، بنها",
+                "hours": "01:00 ظهراً - 01:00 صباحاً",
+                "map_url": "https://maps.google.com/?q=Atrib+Benha"
+            },
+            {
+                "id": 10,
+                "name": "كافيه ومشروبات - الكورنيش",
+                "category": "كافيهات",
+                "area": "كورنيش النيل",
+                "is_open": True,
+                "phone": "",
+                "address": "كورنيش النيل، بنها",
+                "hours": "08:00 صباحاً - 01:00 صباحاً",
+                "map_url": "https://maps.google.com/?q=Nile+Corniche+Benha"
+            },
+            {
+                "id": 11,
+                "name": "محل حلويات شرقية وغربية - فريد ندا",
+                "category": "حلويات",
+                "area": "شارع فريد ندا",
+                "is_open": True,
+                "phone": "",
+                "address": "شارع فريد ندا، بنها",
+                "hours": "10:00 صباحاً - 12:00 منتصف الليل",
+                "map_url": "https://maps.google.com/?q=Farid+Nada+Street+Benha"
+            },
+            {
+                "id": 12,
+                "name": "مكتبة وتصوير مستندات - جامعة بنها",
+                "category": "خدمات وطلاب",
+                "area": "حي الفلل",
+                "is_open": True,
+                "phone": "",
+                "address": "محيط جامعة بنها / حي الفلل",
+                "hours": "08:30 صباحاً - 10:00 مساءً",
+                "map_url": "https://maps.google.com/?q=Benha+University"
+            },
+            {
+                "id": 13,
+                "name": "موقف بنها الرئيسي",
+                "category": "مواصلات",
+                "area": "وسط البلد",
+                "is_open": True,
+                "phone": "",
+                "address": "الموقف الرئيسي، بنها",
+                "hours": "24 ساعة",
+                "map_url": "https://maps.google.com/?q=Benha+Bus+Station"
+            },
+            {
+                "id": 14,
+                "name": "محطة قطار بنها",
+                "category": "مواصلات",
+                "area": "وسط البلد",
+                "is_open": True,
+                "phone": "",
+                "address": "ميدان المحطة، وسط بنها",
+                "hours": "24 ساعة",
+                "map_url": "https://maps.google.com/?q=Benha+Railway+Station"
+            },
+                    ]
+    
+        
+    
 
 # 5. نافذة تفاصيل المكان (Modal Dialog)
 @st.dialog("تفاصيل المكان")
