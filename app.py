@@ -313,8 +313,7 @@ with tab_explore:
                 </p>
                 <div style="margin-top: 10px;">
                     <a href="tel:{place['phone']}" class="action-link call-btn">📞 اتصال</a>
-                    <a href="https://wa.me/{place['whatsapp']}" target="_blank" class="action-link wa-btn">💬 واتساب</a>
-                </div>
+                    <a href="https://wa.me/{place.get('whatsapp') or place.get('phone', '')}" target="_blank" class="action-link wa-btn">💬 واتساب</a>
             </div>
             """, unsafe_allow_html=True)
             
